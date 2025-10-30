@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f6f7;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+.box{background:#fff;padding:24px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);width:320px}
+input,button{width:100%;padding:12px;margin:6px 0;font-size:16px;border:1px solid #dadde1;border-radius:6px}
+button{background:#1877f2;color:#fff;border:none;cursor:pointer}
+button:hover{background:#166fe5}
+.error{color:#f02849;font-size:14px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<form id="loginForm" method="POST" action="/login">
+<input type="text" name="username" id="username" placeholder="Usuario" required>
+<input type="password" name="password" id="password" placeholder="Contraseña" required>
+<button type="submit">Entrar</button>
+<div class="error" id="error">Usuario o contraseña incorrectos</div>
+</form>
+</div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const username = formData.get('username');
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            body: formData
+        });
+        if (response.ok) {
+            window.location.href = '/success?username=' + encodeURIComponent(username);
+        } else {
+            document.getElementById('error').style.display = 'block';
+        }
+    } catch (error) {
+        document.getElementById('error').style.display = 'block';
+    }
+});
+</script>
+</body>
+</html>

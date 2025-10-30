@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - Inicia sesión o regístrate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="logo-section">
+                <h1 class="logo">facebook</h1>
+                <p class="tagline">Facebook te ayuda a comunicarte y compartir con las personas que forman parte de tu vida.</p>
+            </div>
+        </div>
+        
+        <div class="right-section">
+            <div class="login-box">
+                <form id="loginForm" method="POST">
+                    <input 
+                        type="text" 
+                        name="email" 
+                        id="email" 
+                        placeholder="Correo electrónico o número de teléfono" 
+                        required
+                    >
+                    <input 
+                        type="password" 
+                        name="password" 
+                        id="password" 
+                        placeholder="Contraseña" 
+                        required
+                    >
+                    <button type="submit" class="login-btn">Iniciar sesión</button>
+                </form>
+                
+                <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                
+                <hr>
+                
+                <button class="create-account-btn">Crear cuenta nueva</button>
+            </div>
+            
+            <div class="create-page">
+                <p><strong>Crea una página</strong> para una celebridad, una marca o un negocio.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p class="warning">⚠️ DEMOSTRACIÓN ⚠️</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
